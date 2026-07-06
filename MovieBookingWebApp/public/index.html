@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineBook — Movie Ticket Booking</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" data-nav="movies">
+    <span class="brand-mark">CB</span>
+    <span class="brand-name">CineBook</span>
+  </div>
+  <nav class="topnav">
+    <button class="nav-link" data-nav="movies">Now Showing</button>
+    <button class="nav-link" data-nav="bookings">My Bookings</button>
+  </nav>
+</header>
+
+<main id="app">
+
+  <!-- MOVIES SCREEN -->
+  <section id="view-movies" class="view">
+    <div class="view-head">
+      <h1>Now Showing</h1>
+      <p class="subtitle">Pick a film to see today's showtimes.</p>
+    </div>
+    <div id="movie-list" class="movie-list">
+      <div class="skeleton-row"></div>
+      <div class="skeleton-row"></div>
+      <div class="skeleton-row"></div>
+    </div>
+  </section>
+
+  <!-- SHOWTIMES SCREEN -->
+  <section id="view-shows" class="view hidden">
+    <button class="back-link" data-nav="movies">&larr; Back to Now Showing</button>
+    <div class="view-head">
+      <h1 id="show-movie-title">&nbsp;</h1>
+      <p class="subtitle" id="show-movie-meta">&nbsp;</p>
+    </div>
+    <div id="show-list" class="show-list"></div>
+  </section>
+
+  <!-- SEAT SELECTION SCREEN -->
+  <section id="view-seats" class="view hidden">
+    <button class="back-link" data-nav="shows">&larr; Back to Showtimes</button>
+    <div class="view-head">
+      <h1 id="seat-movie-title">&nbsp;</h1>
+      <p class="subtitle" id="seat-show-meta">&nbsp;</p>
+    </div>
+
+    <div class="screen-indicator">
+      <div class="screen-bar"></div>
+      <span>SCREEN</span>
+    </div>
+
+    <div id="seat-grid" class="seat-grid"></div>
+
+    <div class="legend">
+      <span class="legend-item"><i class="chip chip-available"></i>Available</span>
+      <span class="legend-item"><i class="chip chip-selected"></i>Selected</span>
+      <span class="legend-item"><i class="chip chip-booked"></i>Booked</span>
+    </div>
+
+    <div class="sticky-bar">
+      <div id="seat-summary" class="summary-text">0 seats selected — $0.00</div>
+      <button id="continue-btn" class="btn btn-primary" disabled>Continue to Checkout</button>
+    </div>
+  </section>
+
+  <!-- CHECKOUT SCREEN -->
+  <section id="view-checkout" class="view hidden">
+    <button class="back-link" data-nav="seats">&larr; Back to Seats</button>
+    <div class="view-head">
+      <h1>Checkout</h1>
+    </div>
+
+    <div class="checkout-layout">
+      <div class="order-card">
+        <div id="order-summary"></div>
+        <div id="order-total" class="order-total"></div>
+      </div>
+
+      <form id="checkout-form" class="checkout-form">
+        <label>Full Name
+          <input type="text" id="field-name" placeholder="Jordan Rivera" autocomplete="name" required>
+        </label>
+        <label>Email
+          <input type="email" id="field-email" placeholder="you@example.com" autocomplete="email" required>
+        </label>
+        <label>Phone Number
+          <input type="tel" id="field-phone" placeholder="555-123-4567" autocomplete="tel" required>
+        </label>
+        <p id="checkout-error" class="error-text"></p>
+        <button type="submit" class="btn btn-primary btn-full">Confirm Booking</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MY BOOKINGS SCREEN -->
+  <section id="view-bookings" class="view hidden">
+    <div class="view-head">
+      <h1>My Bookings</h1>
+      <p class="subtitle">Everything you've booked, confirmed or cancelled.</p>
+    </div>
+    <div id="bookings-list" class="bookings-list"></div>
+  </section>
+
+</main>
+
+<!-- Confirmation modal -->
+<div id="modal-backdrop" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="modal-icon">&#10003;</div>
+    <h2>Booking Confirmed</h2>
+    <div id="modal-body" class="modal-body"></div>
+    <button id="modal-close" class="btn btn-primary btn-full">Done</button>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
